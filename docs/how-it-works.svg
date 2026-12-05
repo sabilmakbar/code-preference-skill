@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 760" width="920" height="760" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How a code-style guide reaches Claude</title>
+  <desc id="d">The skill writes a guide. A sync hook copies the guide into a rules file that loads only when a matching file is touched. The rules file and an always-loaded scope memory feed Claude's context. Claude writes code, and linters are the only part that enforces the style.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="918" height="758" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- toolkit -->
+  <rect x="24" y="40" width="872" height="140" rx="10" fill="none" stroke="#8c959f" stroke-dasharray="6 4"/>
+  <text x="44" y="66" font-size="15" font-weight="600" fill="#1f2328">code-preference-skill (the toolkit)</text>
+  <rect x="48" y="84" width="380" height="76" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="68" y="112" font-size="15" font-weight="600" fill="#1f2328">Skill: builds a guide from your repos</text>
+  <text x="68" y="136" font-size="13" fill="#424a53">runs only when you ask</text>
+  <rect x="492" y="84" width="380" height="76" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="512" y="112" font-size="15" font-weight="600" fill="#1f2328">Hook: sync-rules.sh</text>
+  <text x="512" y="136" font-size="13" fill="#424a53">runs at session start and after Write/Edit</text>
+
+  <!-- guide and rules file -->
+  <rect x="48" y="240" width="380" height="84" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="68" y="268" font-size="15" font-weight="600" fill="#1f2328">Guide: the rules themselves</text>
+  <text x="68" y="290" font-size="13" fill="#424a53">~/.claude/memory/guidelines/code-style-&lt;lang&gt;.md</text>
+  <text x="68" y="310" font-size="13" fill="#424a53">synced via git</text>
+  <rect x="492" y="240" width="380" height="84" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="512" y="268" font-size="15" font-weight="600" fill="#1f2328">Rules file: generated copy</text>
+  <text x="512" y="290" font-size="13" fill="#424a53">~/.claude/rules/code-style-&lt;lang&gt;.md</text>
+  <text x="512" y="310" font-size="13" fill="#424a53">guide text under a paths: header</text>
+
+  <line x1="238" y1="160" x2="238" y2="238" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="248" y="204" font-size="13" fill="#424a53">writes</text>
+  <line x1="682" y1="160" x2="682" y2="238" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="692" y="204" font-size="13" fill="#424a53">refreshes</text>
+  <line x1="428" y1="282" x2="490" y2="282" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="459" y="274" font-size="13" fill="#424a53" text-anchor="middle">copies</text>
+
+  <!-- context -->
+  <rect x="48" y="396" width="380" height="84" rx="8" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="68" y="424" font-size="15" font-weight="600" fill="#1f2328">Scope memory: feedback_code_style</text>
+  <text x="68" y="446" font-size="13" fill="#424a53">always loaded; says when a guide</text>
+  <text x="68" y="466" font-size="13" fill="#424a53">yields to a repo's own style</text>
+  <rect x="492" y="396" width="380" height="84" rx="8" fill="#fbefff" stroke="#c297ff"/>
+  <text x="512" y="424" font-size="15" font-weight="600" fill="#1f2328">Claude's context</text>
+  <text x="512" y="446" font-size="13" fill="#424a53">the loaded guide acts as instructions</text>
+
+  <line x1="682" y1="324" x2="682" y2="394" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="672" y="364" font-size="13" fill="#424a53" text-anchor="end">loads only when a matching file is touched</text>
+  <line x1="428" y1="438" x2="490" y2="438" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="459" y="430" font-size="13" fill="#424a53" text-anchor="middle">always</text>
+
+  <!-- writing and enforcing -->
+  <rect x="492" y="530" width="380" height="64" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="512" y="558" font-size="15" font-weight="600" fill="#1f2328">Claude writes code</text>
+  <text x="512" y="580" font-size="13" fill="#424a53">follows the guide; nothing forces it</text>
+  <line x1="682" y1="480" x2="682" y2="528" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="492" y="650" width="380" height="84" rx="8" fill="#dafbe1" stroke="#4ac26b"/>
+  <text x="512" y="678" font-size="15" font-weight="600" fill="#1f2328">Linters and formatters</text>
+  <text x="512" y="700" font-size="13" fill="#424a53">ShellCheck, shfmt, ruff, SQLFluff</text>
+  <text x="512" y="720" font-size="13" font-weight="600" fill="#1f2328">the only part that enforces</text>
+  <line x1="682" y1="594" x2="682" y2="648" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="672" y="626" font-size="13" fill="#424a53" text-anchor="end">checked when run: pre-commit, CI or on request</text>
+</svg>
